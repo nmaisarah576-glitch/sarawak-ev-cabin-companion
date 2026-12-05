@@ -2,17 +2,10 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Activity,
-  ArrowDown,
-  ArrowUp,
   Battery,
-  BatteryCharging,
-  CalendarDays,
   Car,
-  Check,
-  CircleParking,
   Clock3,
   Fan,
-  Gauge,
   Leaf,
   MapPin,
   Maximize2,
@@ -365,89 +358,8 @@ function ClimatePanel() {
     </Panel>
   );
 }
-function DrivePanel() {
-  const v = useVehicle();
-  const [view, setView] = useState(0);
-  return (
-    <Panel
-      title={view ? "Energy efficiency" : "Drive status"}
-      icon={<Gauge />}
-      label={<span className="panel-kicker">PARKED</span>}
-    >
-      <div className="gauge-controls">
-        <Button
-          variant="ev"
-          size="icon"
-          aria-label="Previous drive statistic"
-          onClick={() => setView(view ? 0 : 1)}
-        >
-          <ArrowDown />
-        </Button>
-        <span>
-          {view ? "ENERGY USAGE" : "MAX"} <strong>{view ? "14.2" : "90"}</strong>{" "}
-          {view ? "kWh/100 km" : "km/h"}
-        </span>
-        <Button
-          variant="ev"
-          size="icon"
-          aria-label="Next drive statistic"
-          onClick={() => setView(view ? 0 : 1)}
-        >
-          <ArrowUp />
-        </Button>
-      </div>
-      <div className="drive-gauge">
-        <svg viewBox="0 0 300 280" aria-hidden="true">
-          <path d="M55 222 A120 120 0 1 1 245 222" className="gauge-track" />
-          <path d="M55 222 A120 120 0 1 1 215 52" className="gauge-progress" />
-          <path d="M104 190 A58 58 0 1 1 196 190" className="gauge-inner" />
-        </svg>
-        <div className="gauge-energy">
-          <strong>{view ? "14.2" : "22"}</strong>
-          <small>{view ? "kWh/100 km" : "kWh"}</small>
-        </div>
-        <div className="gauge-speed">
-          <strong>0</strong>
-          <small>km/h</small>
-          <span>VEHICLE PARKED</span>
-        </div>
-      </div>
-      <div className="energy-graph">
-        <svg viewBox="0 0 300 55" role="img" aria-label="Sample energy consumption graph">
-          <path d="M0 20L8 38 16 23 23 30 31 20 39 35 48 18 56 28 63 21 72 37 80 26 88 33 96 18 104 30 112 21 120 34 130 20 137 29 145 24 152 35 161 20 170 31 178 23 187 28 197 15 204 30 214 25 222 36 233 20 242 29 251 18 260 34 269 27 280 32 290 20 298 30" />
-        </svg>
-        <span>Avg. 14.2 kWh / 100 km</span>
-      </div>
-      <div className="drive-summary">
-        <span>
-          <Check size={13} />
-          Ready for your next journey
-        </span>
-        <Button variant="evGhost" size="sm" asChild>
-          <Link to="/climate">
-            <Snowflake />
-            Climate
-          </Link>
-        </Button>
-      </div>
-      <div className="climate-footer">
-        <Leaf size={12} />
-        {v.saving ? "Battery-saving mode active" : "Comfort drive mode"}
-      </div>
-    </Panel>
-  );
-}
-export function Dashboard({
-  module = "dashboard",
-}: {
-  module?: "dashboard" | "climate" | "navigation";
-}) {
-  const title =
-    module === "climate"
-      ? "Climate Control"
-      : module === "navigation"
-        ? "Navigation & Range"
-        : "Main Dashboard";
+export function Dashboard({ module = "climate" }: { module?: "climate" | "navigation" }) {
+  const title = module === "navigation" ? "Navigation & Range" : "Climate Control";
   return (
     <div className="ev-content">
       <div className="page-heading">
@@ -455,11 +367,9 @@ export function Dashboard({
           <div className="eyebrow">YOUR SMART ELECTRIC JOURNEY</div>
           <h1>{title}</h1>
           <p>
-            {module === "climate"
-              ? "A comfortable cabin. A better journey."
-              : module === "navigation"
-                ? "Your next destination, within reach."
-                : "Drive safely. Stay connected."}
+            {module === "navigation"
+              ? "Your next destination, within reach."
+              : "A comfortable cabin. A better journey."}
           </p>
         </div>
         <span className="date-label">
@@ -470,7 +380,7 @@ export function Dashboard({
       <div className="dashboard-grid">
         <NavigationPanel full={module === "navigation"} />
         <VehiclePanel />
-        {module === "dashboard" ? <DrivePanel /> : <ClimatePanel />}
+        <ClimatePanel />
       </div>
       <section className="journey-section">
         <div className="section-heading">

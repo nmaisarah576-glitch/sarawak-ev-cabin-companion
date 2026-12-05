@@ -5,7 +5,6 @@ import {
   Bell,
   Car,
   CircleParking,
-  LayoutGrid,
   Menu,
   Navigation,
   Snowflake,
@@ -43,7 +42,6 @@ export function AppShell({ children }: { children: ReactNode }) {
         <nav className="ev-nav" aria-label="Main navigation">
           <div className="nav-caption">MENU</div>
           {[
-            { to: "/" as const, label: "Main Dashboard", icon: LayoutGrid },
             { to: "/climate" as const, label: "Climate Control", icon: Snowflake },
             { to: "/navigation" as const, label: "Navigation & Range", icon: Navigation },
           ].map((n) => (
