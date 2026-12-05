@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Dashboard architecture
+- Keep vehicle demonstration state in a root React provider so climate and navigation settings survive module navigation without persistence or hardware calls.
+- Use separate typed leaf routes within one shared dashboard shell so modules have working URLs and unique page metadata.
+- Keep dashboard visual styles in the global semantic-token design system and reusable EV button variants to ensure consistent panels and controls.

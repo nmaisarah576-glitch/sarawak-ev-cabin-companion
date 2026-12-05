@@ -9,6 +9,10 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        ev: "bg-secondary text-card-foreground border border-border hover:bg-accent hover:text-primary",
+        evActive: "bg-accent text-primary border border-primary/30",
+        evGhost: "text-muted-foreground hover:bg-accent hover:text-primary",
+        evNav: "hover:bg-accent hover:text-primary",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:
